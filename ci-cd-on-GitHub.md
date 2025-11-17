@@ -58,7 +58,7 @@ app.get('/', (req, res) => {
 - if ✅ , head over to http://34.56.120.230
 - 👀 => did it work??????????
 
-## 5️⃣ 
+## 5️⃣ done'ish
 
 - now, repeat for your ACTUAL team product.
 - submit for StandUp 2, `your external url` + `your requested subdomain`
