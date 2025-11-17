@@ -1,5 +1,7 @@
 > I nuked 🤯 keys, vm instance & restarted the things from class
 
+> here's [lucas' guide](https://github.com/LucasHasting/Friday/wiki/fridayoclock-Infrastructure-%E2%80%90-A-Guide)
+
 ## 1️⃣ on `local bash`
 
 > `local bash` ==> your dev box terminal 
@@ -173,6 +175,10 @@ server {
 sudo ln -s /etc/nginx/sites-available/reverse-proxy /etc/nginx/sites-enabled/
 ```
 
+sudo systemctl start nginx
+sudo systemctl enable nginx
+
+
 - a quick check
 ```bash
 sudo nginx -t
@@ -206,19 +212,7 @@ sudo systemctl restart nginx
 - head over to your site, mine is: http://34.56.120.230
   - ⌛ might have to wait a few
 
-## 5️⃣ Now, set up [:octocat: ci/cd]()
+## 5️⃣ Now, set up [:octocat: ci/cd](https://github.com/barrycumbie/solid-guide-subdomain/wiki/ci-cd-on-GitHub)
 
 
 
-
-
-
-
-
-http://34.56.120.230:3000/
-
-
-sudo systemctl start nginx
-sudo systemctl enable nginx
-
-https://github.com/LucasHasting/Friday/wiki/fridayoclock-Infrastructure-%E2%80%90-A-Guide
