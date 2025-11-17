@@ -40,5 +40,5 @@ cat solid-key #or whatever your's is named
 
 # ...     
 -            cd solid-guide-subdomain #go to repo
--            cd your-repo-directory-name #go to repo
++            cd your-repo-directory-name #go to repo
 ```
