@@ -110,7 +110,26 @@ app.listen(PORT, () => {
   - note! not `https:`
   - also, this didn't work for me but maybe have to wait a bit for it to save, load, & propagate. 
 
-## still on `ssh` in g/☁️, get `nginx` going
+- kill that node process `ctrl c`
+
+- start up for realz
+```bash
+pm2 start app.mjs
+```
+
+- check it
+```bash
+pm2 status
+```
+
+  - 👀 
+```bash
+id │ name               │ mode     │ ↺    │ status    │ cpu      │ memory   │
+├────┼────────────────────┼──────────┼──────┼───────────┼──────────┼──────────┤
+│ 0  │ app                │ fork     │ 0    │ online    │ 0%       │ 45.5mb   
+```
+
+## 3️⃣ still on `ssh` in g/☁️, get `nginx` going
 
 - `nginx` is back in your `root/`: you can `cd..` a few times back up to it.
 - `nginx` is located in `etc/nginx/
@@ -118,17 +137,80 @@ app.listen(PORT, () => {
 
 - nuke the default config. 
 ```bash 
-sudo rm /etc/nginx/sites-enabled/my-site.conf
+sudo unlink /etc/nginx/sites-enabled/default
+sudo rm /etc/nginx/sites-enabled/default
 ```
 
+- create your own config file
+```bash 
+sudo vim /etc/nginx/sites-available/reverse-proxy
+```
 
+- in `vim` edit to look like this
+  - replace `yourChosenSubdomain` with whatever you want your actual URL to be, e.g., snackchat, checklist, print, (😎 the cooler name the better!)
 
+```vim 
+proxy
+server {
+    listen 80;
+    server_name yourchosensubdomain.barrycumbie.com;
+
+    location / {
+        proxy_pass http://127.0.0.1:3000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}
+```
+
+> this is sidestepping the `http://` and `SSL` for now
+
+- enable your site
+  - 💀 this is what I missed in class
+```bash 
+sudo ln -s /etc/nginx/sites-available/reverse-proxy /etc/nginx/sites-enabled/
+```
+
+- a quick check
+```bash
 sudo nginx -t
+```
 
+  - 👀 should see something like: 
+```bash
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+```
 
+- another check
+```bash
+ls -l /etc/nginx/sites-enabled/
+```
+
+  - 👀 
+```bash
+total 0
+lrwxrwxrwx 1 root root 40 Nov 17 02:37 reverse-proxy -> /etc/nginx/sites-available/reverse-proxy
+```
+
+- reload/start `nginx`
+```bash
 sudo systemctl reload nginx
-
 sudo systemctl restart nginx
+```
+
+## 4️⃣ Payoff! 💰 
+
+- head over to your site, mine is: http://34.56.120.230
+  - ⌛ might have to wait a few
+
+## 5️⃣ Now, set up [:octocat: ci/cd]()
+
+
+
+
 
 
 
