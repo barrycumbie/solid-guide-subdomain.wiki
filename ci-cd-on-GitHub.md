@@ -1,4 +1,4 @@
-# 1️⃣ on your `local/bash`, copy your private key
+## 1️⃣ on your `local/bash`, copy your private key
 
 ```bash
 cat solid-key #or whatever your's is named
@@ -16,7 +16,7 @@ cat solid-key #or whatever your's is named
 
 - ☝🏼 make sure you `copy` ALL that, from `-----BEGIN...` to `...KEY-----`
 
-# 2️⃣  Add your secret key 🔑 to :octocat: 
+## 2️⃣  Add your secret key 🔑 to :octocat: 
 
 - On your :octocat:/repo  
 - Settings > Secrets & Variables > Actions > New Repository Secret
@@ -24,7 +24,7 @@ cat solid-key #or whatever your's is named
 - name it something & remember that name
   - mine is: `SSH_SOLID_KEY`
 
-# 3️⃣ Add in your :octocat: workflow
+## 3️⃣ Add in your :octocat: workflow
 
 - 🆕 file: `.github/workflows/main.yml`
 - here's mine [barry's .yml](https://github.com/barrycumbie/solid-guide-subdomain/blob/main/.github/workflows/main.yml)
@@ -42,3 +42,23 @@ cat solid-key #or whatever your's is named
 -            cd solid-guide-subdomain #go to repo
 +            cd your-repo-directory-name #go to repo
 ```
+
+- commit it! 
+
+## 4️⃣ test it!
+
+- make a `push` to your repo with some visible app change 
+```js
+app.get('/', (req, res) => {
+  res.send('did it work??????????')
+})
+```
+
+- monitor the progress in `Actions` tab
+- if ✅ , head over to http://34.56.120.230
+- 👀 => did it work??????????
+
+## 5️⃣ 
+
+- now, repeat for your ACTUAL team product.
+- submit for StandUp 2, `your external url` + `your requested subdomain`
