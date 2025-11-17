@@ -37,7 +37,7 @@ ssh-keygen -t ed25519
 
 > [complete g/cloud vm instance config](https://github.com/barrycumbie/solid-guide-subdomain/wiki/G-Cloud-Confi) 
 
-## 🧵 back to `local bash`: ssh, init code, & `nginx`
+## :there back to `local bash`: ssh, init code, & `nginx`
 
 - ssh into your g/cloud ☁️ 
 - from your `.ssh/` dir
