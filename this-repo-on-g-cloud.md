@@ -151,8 +151,8 @@ sudo vim /etc/nginx/sites-available/reverse-proxy
 - in `vim` edit to look like this
   - replace `yourChosenSubdomain` with whatever you want your actual URL to be, e.g., snackchat, checklist, print, (😎 the cooler name the better!)
 
+🆕 🐞 rev first line below that said `proxy`...part of my filename got copied over into the file.  
 ```vim 
-proxy
 server {
     listen 80;
     server_name yourchosensubdomain.barrycumbie.com;
