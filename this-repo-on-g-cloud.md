@@ -131,6 +131,12 @@ id │ name               │ mode     │ ↺    │ status    │ cpu      │
 │ 0  │ app                │ fork     │ 0    │ online    │ 0%       │ 45.5mb   
 ```
 
+- save it (so it starts auto with VM restarts)
+
+```bash
+pm2 save
+```
+
 ## 3️⃣ still on `ssh` in g/☁️, get `nginx` going
 
 - `nginx` is back in your `root/`: you can `cd..` a few times back up to it.
