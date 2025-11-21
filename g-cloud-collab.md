@@ -8,7 +8,7 @@ This is the cleanest method because access is tied to Google accounts and centra
 1. Add the collaborator’s Google email
   - Give role: `Compute OS Login` (or `Compute OS Admin Login` for sudo)
 
-⭐ often overlooked! 
+### ⭐ often overlooked! 
 
 1. Enable OS Login on your VM:
 
